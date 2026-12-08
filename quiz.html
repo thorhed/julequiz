@@ -62,7 +62,7 @@
     transition: transform .08s, box-shadow .08s;
   }
   .knap:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--brand); }
-  .knap:focus-visible, .svar:focus-visible { outline: 3px solid var(--bla); outline-offset: 2px; }
+  .knap:focus-visible { outline: 3px solid var(--bla); outline-offset: 2px; }
   .skub { margin-top: auto; padding-top: 28px; }
 
   /* Spørgsmål */
@@ -72,7 +72,61 @@
   .tael { font-weight: 800; color: var(--gra-mork); font-size: 15px; white-space: nowrap; }
   .point { font-weight: 800; color: var(--gron); font-size: 15px; white-space: nowrap; }
 
-  .svar-liste { display: grid; gap: 12px; margin-top: 26px; }
+  .svar-liste { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px 12px; margin-top: 38px; }
+  .svar-rund {
+    font: inherit; background: none; border: 0; padding: 0; cursor: pointer; position: relative;
+    width: calc((100% - 36px) / 4);
+    display: flex; flex-direction: column; align-items: center; gap: 7px; color: var(--gra-mork);
+  }
+  .svar-rund .portraet { width: 100%; height: auto; aspect-ratio: 1; margin: 0; }
+  .svar-rund .foto { font-size: 30px; border-width: 3px; box-shadow: 0 0 0 3px var(--gra-lys); transition: box-shadow .15s, transform .1s; }
+  .svar-rund:active:not(:disabled) .foto { transform: scale(.94); }
+  .svar-rund:focus-visible .foto { box-shadow: 0 0 0 4px var(--bla); }
+  .svar-rund .nissehue { width: 86%; top: -34%; left: 0; }
+  .svar-navn { font-size: 14px; font-weight: 800; }
+  .svar-rund:disabled { cursor: default; }
+  .svar-rund.rigtig .foto { box-shadow: 0 0 0 5px var(--gron); }
+  .svar-rund.rigtig .svar-navn { color: var(--gron); }
+  .svar-rund.forkert .foto { box-shadow: 0 0 0 5px var(--rod); }
+  .svar-rund.forkert .svar-navn { color: var(--rod); }
+  .svar-rund.dim { opacity: .4; }
+  .svar-rund.rigtig::after, .svar-rund.forkert::after {
+    position: absolute; top: -6px; right: 0; width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 900; color: #fff; border: 2px solid var(--lys);
+  }
+  .svar-rund.rigtig::after { content: "✓"; background: var(--gron); }
+  .svar-rund.forkert::after { content: "✕"; background: var(--rod); }
+  .feedback .rad { display: flex; align-items: center; gap: 18px; text-align: left; margin-top: 30px; }
+  .feedback .portraet { width: 96px; height: 96px; margin: 0; flex: none; }
+  .feedback .nissehue { width: 80px; top: -30px; left: 2px; }
+  .feedback .dom { flex: 1; }
+  .feedback.tip .rad { justify-content: center; text-align: center; margin-top: 4px; }
+  .kategori, .kat-nr { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gron); }
+  .kategori { margin: -6px 0 8px; }
+  .kat-nr { margin-top: 30px; }
+  #kategoriSkaerm { text-align: center; }
+  .emoji-stor { font-size: 120px; line-height: 1.1; margin-top: 24px; }
+  .mel-kort { margin-top: 12px; background: var(--brand); color: #fff; border-radius: 22px; padding: 24px 20px; text-align: center; }
+  .mel-emoji { font-size: 52px; line-height: 1.1; }
+  .mel-navn { font-weight: 800; font-size: 18px; opacity: .9; margin-top: 4px; }
+  .mel-stor { font-size: 76px; font-weight: 900; line-height: 1; margin: 8px 0 2px; letter-spacing: -.03em; }
+  .mel-stor span { font-size: 34px; opacity: .75; font-weight: 700; }
+  .mel-liste { margin-top: 18px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.28); text-align: left; }
+  .mel-raekke { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; font-size: 16px; }
+  .mel-raekke.nu { font-weight: 800; }
+  .mel-total { margin-top: 10px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.28); font-weight: 800; font-size: 17px; }
+  #katNavn { margin-top: 8px; }
+  .kat-antal { font-weight: 800; color: var(--brand); }
+  .svar-liste.tip { flex-direction: column; flex-wrap: nowrap; gap: 12px; margin-top: 26px; }
+  .svar-liste.tip .svar { display: flex; align-items: center; gap: 14px; width: 100%; }
+  .svar .bogstav {
+    flex: none; width: 40px; height: 40px; border-radius: 50%;
+    background: var(--bla); color: #fff; font-weight: 900; font-size: 19px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .svar.rigtig .bogstav, .svar.forkert .bogstav { background: #fff; color: var(--brand); }
+  .svar:focus-visible { outline: 3px solid var(--bla); outline-offset: 2px; }
   .svar {
     font: inherit; font-size: 20px; font-weight: 700; text-align: left;
     padding: 17px 18px; border-radius: 14px; cursor: pointer;
@@ -133,9 +187,6 @@
   .res .score-kort { margin-top: 12px; padding: 22px 16px; box-shadow: 0 0 0 4px var(--lys), 0 0 0 8px var(--rod); }
   .res .score-kort .stor { font-size: 76px; }
   .res .score-kort .besked { font-size: 18px; }
-  .score-kort .meta { margin-top: 16px; font-size: 14px; line-height: 1.55; opacity: .9; }
-  .score-kort .kode { font-weight: 800; letter-spacing: .08em; font-size: 16px; }
-  .opfordring { text-align: center; font-weight: 800; color: var(--brand); font-size: 18px; margin: 22px 0 0; }
   .knapper { display: grid; gap: 10px; margin-top: auto; padding-top: 18px; }
   .knap.sekundaer { background: var(--hvid); color: var(--brand); border: 2px solid var(--brand); box-shadow: none; }
   .knap:disabled { opacity: .5; cursor: default; }
@@ -191,12 +242,36 @@
   <!-- START -->
   <section class="screen aktiv" id="start">
     <h1>Julefrokost-<br>quiz</h1>
-    <p>Hvor godt kender du dine kolleger? Svar på spørgsmålene og se, hvem der får flest rigtige.</p>
+    <p>Fem kategorier, masser af gæt og kun én vinder. Svar på spørgsmålene og se, hvem der får flest rigtige.</p>
     <div class="navn-felt">
       <label for="navn">Dit navn</label>
       <input id="navn" type="text" autocomplete="off" maxlength="24" placeholder="Så vi kan se, hvem der har scoret hvad">
     </div>
     <div class="skub"><button class="knap" id="startKnap">Start quizzen</button></div>
+  </section>
+
+  <!-- KATEGORI-INTRO -->
+  <section class="screen" id="kategoriSkaerm">
+    <div class="emoji-stor" id="katEmoji" aria-hidden="true"></div>
+    <div class="kat-nr" id="katNr" style="margin-top:14px"></div>
+    <h1 id="katNavn"></h1>
+    <p id="katTekst"></p>
+    <p class="kat-antal" id="katAntal"></p>
+    <div class="skub"><button class="knap" id="katStart">Start</button></div>
+  </section>
+
+  <!-- MELLEMSCORE -->
+  <section class="screen" id="mellemSkaerm">
+    <div class="kat-nr" style="text-align:center">Mellemscore</div>
+    <div class="mel-kort">
+      <div class="mel-emoji" id="melEmoji" aria-hidden="true"></div>
+      <div class="mel-navn" id="melNavn"></div>
+      <div class="mel-stor"><b id="melScore"></b><span id="melAf"></span></div>
+      <div class="mel-navn">rigtige i kategorien</div>
+      <div class="mel-liste" id="melListe"></div>
+      <div class="mel-total" id="melTotal"></div>
+    </div>
+    <div class="skub"><button class="knap" id="melNaeste">Næste kategori</button></div>
   </section>
 
   <!-- SPØRGSMÅL -->
@@ -206,12 +281,15 @@
       <div class="bar"><i id="bar"></i></div>
       <div class="point" id="point"></div>
     </div>
+    <div class="kategori" id="kategori"></div>
     <h2 id="spoergsmaal"></h2>
     <div class="svar-liste" id="svar"></div>
 
     <div class="feedback" id="feedback" aria-live="polite">
-      <div class="portraet" id="portraet"></div>
-      <p class="dom" id="dom"></p>
+      <div class="rad">
+        <div class="portraet" id="portraet"></div>
+        <p class="dom" id="dom"></p>
+      </div>
       <button class="knap naeste" id="naeste"></button>
     </div>
   </section>
@@ -222,13 +300,11 @@
       <div class="hvem" id="resNavn"></div>
       <div class="stor"><b id="resScore"></b><span id="resAf"></span></div>
       <div class="besked" id="resBesked"></div>
+      <div class="mel-liste" id="resKat"></div>
       <div class="prikker" id="prikker"></div>
       <div class="sd" id="resSd"></div>
-      <div class="meta"><div id="resTid"></div><div class="kode" id="resKode"></div></div>
     </div>
-    <p class="opfordring">Tag et screenshot af din score som dokumentation.</p>
     <div class="knapper">
-      <button class="knap sekundaer" id="gem">Gem som billede</button>
       <button class="knap" id="igen" disabled>Prøv igen</button>
       <button class="knap sudden" id="sudden">Sudden death</button>
     </div>
@@ -261,17 +337,64 @@
 
 <script>
 /* ============================================================
-   SPØRGSMÅL – ret her.
-   Hvert spørgsmål har præcis 4 svarmuligheder fra NAVNE-listen.
-   "answer" skal være et af de 4 navne i "options".
+   SPØRGSMÅL – ret her. Kategorierne vises i den rækkefølge, de står.
+   type "tip":     tip en 13'er. "svar" har 1, X og 2; "answer" er "1", "X" eller "2".
+   type "kollega": alle 7 personer er svarmuligheder; "answer" er et navn fra NAVNE.
    ============================================================ */
-const QUESTIONS = [
-  { q: "Hvem har været medlem af Ry Klatreklub?", options: ["Nina", "Mie", "Maria", "Martin"], answer: "Mie" },
-  { q: "Hvem tager altid det sidste stykke kage uden at spørge?", options: ["Jonas", "Martin", "Nina", "Christian"], answer: "Martin" },
-  { q: "Hvem har det mest rodede skrivebord?", options: ["Maria", "Martin", "Mie", "Thor"], answer: "Thor" },
-  { q: "Hvem er som regel først på kontoret om morgenen?", options: ["Nina", "Jonas", "Christian", "Mie"], answer: "Christian" },
-  // { q: "Næste spørgsmål her?", options: ["Nina", "Jonas", "Thor", "Christian"], answer: "Thor" },
+const KATEGORIER = [
+  {
+    navn: "Året der gik",
+    emoji: "📅",
+    type: "tip",
+    beskrivelse: "Tip en 13'er: tryk på 1, X eller 2.",
+    spoergsmaal: [
+      { q: "Hvem lavede det flotteste julehjerte?", svar: { "1": "Trump", "X": "Lyseng", "2": "Skovbakken" }, answer: "1" },
+    ],
+  },
+  {
+    navn: "Sportshjørnet",
+    emoji: "⚽",
+    type: "tip",
+    beskrivelse: "Tip en 13'er: tryk på 1, X eller 2.",
+    spoergsmaal: [
+      { q: "Hvilket land vandt VM i fodbold i 2022?", svar: { "1": "Frankrig", "X": "Argentina", "2": "Brasilien" }, answer: "X" },
+    ],
+  },
+  {
+    navn: "Lidt fra det skøre USA",
+    emoji: "🗽",
+    type: "tip",
+    beskrivelse: "Tip en 13'er: tryk på 1, X eller 2.",
+    spoergsmaal: [
+      { q: "Hvilken amerikansk by kaldes \"Sin City\"?", svar: { "1": "Miami", "X": "Chicago", "2": "Las Vegas" }, answer: "2" },
+    ],
+  },
+  {
+    navn: "Gæt en forening i Aarhus",
+    emoji: "🏟️",
+    type: "tip",
+    beskrivelse: "Tip en 13'er: tryk på 1, X eller 2.",
+    spoergsmaal: [
+      { q: "Hvilken forening spiller fodbold på hjemmebane i Ceres Park?", svar: { "1": "AGF", "X": "Viby IF", "2": "Brabrand IF" }, answer: "1" },
+    ],
+  },
+  {
+    navn: "Kend din kollega",
+    emoji: "👥",
+    type: "kollega",
+    beskrivelse: "Hvem er det? Tryk på det rigtige portræt.",
+    spoergsmaal: [
+      { q: "Hvem har været medlem af Ry Klatreklub?", answer: "Mie" },
+      { q: "Hvem tager altid det sidste stykke kage uden at spørge?", answer: "Martin" },
+      { q: "Hvem har det mest rodede skrivebord?", answer: "Thor" },
+      { q: "Hvem er som regel først på kontoret om morgenen?", answer: "Christian" },
+      // { q: "Næste spørgsmål her?", answer: "Nina" },
+    ],
+  },
 ];
+// Flad liste i den rækkefølge, kategorierne står
+const QUESTIONS = KATEGORIER.flatMap((k, ki) =>
+  k.spoergsmaal.map((q, i) => ({ ...q, kat: k.navn, type: k.type, katIndex: ki, forste: i === 0, slut: i === k.spoergsmaal.length - 1 })));
 
 /* ============================================================
    FOTOS – læg billederne i mappen images/ med disse filnavne
@@ -283,9 +406,10 @@ const fotoFil = n => "images/" + n.toLowerCase();
 
 /* ---------- Validering (kun i konsollen) ---------- */
 QUESTIONS.forEach((k, i) => {
-  if (k.options.length !== 4) console.warn(`Spørgsmål ${i + 1}: skal have 4 svarmuligheder`);
-  if (!k.options.includes(k.answer)) console.warn(`Spørgsmål ${i + 1}: svaret findes ikke i options`);
-  k.options.forEach(o => { if (!NAVNE.includes(o)) console.warn(`Spørgsmål ${i + 1}: ukendt navn "${o}"`); });
+  if (k.type === "tip") {
+    if (!["1", "X", "2"].every(v => k.svar && k.svar[v])) console.warn(`Spørgsmål ${i + 1}: mangler svar for 1, X eller 2`);
+    if (!["1", "X", "2"].includes(k.answer)) console.warn(`Spørgsmål ${i + 1}: answer skal være "1", "X" eller "2"`);
+  } else if (!NAVNE.includes(k.answer)) console.warn(`Spørgsmål ${i + 1}: ukendt navn "${k.answer}"`);
 });
 
 /* ---------- Hjælpere ---------- */
@@ -306,7 +430,6 @@ const NISSEHUE_SVG = `
 </svg>`;
 
 function portraet(navn) {
-  const wrap = document.createElement("div");
   const foto = document.createElement("div");
   foto.className = "foto";
   const endelser = ["jpg", "jpeg", "png", "webp"];
@@ -320,8 +443,6 @@ function portraet(navn) {
   };
   img.onload = () => { foto.textContent = ""; foto.appendChild(img); };
   img.src = `${fotoFil(navn)}.${endelser[0]}`;
-  wrap.appendChild(foto);
-  let html = wrap.innerHTML;
   const el = document.createElement("div");
   el.appendChild(foto);
   if (NISSEHUE_PAA.includes(navn)) el.insertAdjacentHTML("beforeend", NISSEHUE_SVG);
@@ -373,9 +494,26 @@ let nr = 0, score = 0, resultater = [], besvaret = false, brugerNavn = "";
 $("startKnap").onclick = () => {
   brugerNavn = $("navn").value.trim();
   nr = 0; score = 0; resultater = [];
-  vis("quiz");
-  visSpoergsmaal();
+  gaaTil(0);
 };
+
+function gaaTil(i) {
+  nr = i;
+  const k = QUESTIONS[i];
+  if (k.forste) {
+    const kat = KATEGORIER[k.katIndex];
+    $("katEmoji").textContent = kat.emoji;
+    $("katNr").textContent = `Kategori ${k.katIndex + 1} af ${KATEGORIER.length}`;
+    $("katNavn").textContent = kat.navn;
+    $("katTekst").textContent = kat.beskrivelse;
+    $("katAntal").textContent = `${kat.spoergsmaal.length} ${kat.spoergsmaal.length === 1 ? "spørgsmål" : "spørgsmål"}`;
+    vis("kategoriSkaerm");
+  } else {
+    vis("quiz");
+    visSpoergsmaal();
+  }
+}
+$("katStart").onclick = () => { vis("quiz"); visSpoergsmaal(); };
 
 function visSpoergsmaal() {
   const k = QUESTIONS[nr];
@@ -383,16 +521,40 @@ function visSpoergsmaal() {
   $("tael").textContent = `${nr + 1} / ${QUESTIONS.length}`;
   $("point").textContent = `${score} point`;
   $("bar").style.width = `${(nr / QUESTIONS.length) * 100}%`;
+  $("kategori").textContent = k.kat;
   $("spoergsmaal").textContent = k.q;
   $("feedback").className = "feedback";
-  $("svar").innerHTML = "";
-  k.options.forEach(navn => {
-    const b = document.createElement("button");
-    b.className = "svar";
-    b.textContent = navn;
-    b.onclick = () => svar(b, navn);
-    $("svar").appendChild(b);
-  });
+  const liste = $("svar");
+  liste.innerHTML = "";
+  liste.className = "svar-liste" + (k.type === "tip" ? " tip" : "");
+
+  if (k.type === "tip") {
+    ["1", "X", "2"].forEach(v => {
+      const b = document.createElement("button");
+      b.className = "svar";
+      b.dataset.val = v;
+      const bog = document.createElement("span"); bog.className = "bogstav"; bog.textContent = v;
+      const tekst = document.createElement("span"); tekst.textContent = k.svar[v];
+      b.append(bog, tekst);
+      b.onclick = () => svar(b, v);
+      liste.appendChild(b);
+    });
+  } else {
+    NAVNE.forEach(navn => {
+      const b = document.createElement("button");
+      b.className = "svar-rund";
+      b.dataset.val = navn;
+      b.setAttribute("aria-label", navn);
+      const p = portraet(navn);
+      p.className = "portraet";
+      const l = document.createElement("span");
+      l.className = "svar-navn";
+      l.textContent = navn;
+      b.append(p, l);
+      b.onclick = () => svar(b, navn);
+      liste.appendChild(b);
+    });
+  }
 }
 
 function svar(knap, valgt) {
@@ -403,9 +565,9 @@ function svar(knap, valgt) {
   if (rigtigt) score++;
   resultater.push(rigtigt);
 
-  document.querySelectorAll(".svar").forEach(b => {
+  document.querySelectorAll("#svar button").forEach(b => {
     b.disabled = true;
-    if (b.textContent === k.answer) b.classList.add("rigtig");
+    if (b.dataset.val === k.answer) b.classList.add("rigtig");
     else if (b === knap) b.classList.add("forkert");
     else b.classList.add("dim");
   });
@@ -414,29 +576,59 @@ function svar(knap, valgt) {
   $("bar").style.width = `${((nr + 1) / QUESTIONS.length) * 100}%`;
 
   const fb = $("feedback");
-  fb.className = "feedback vis " + (rigtigt ? "ok" : "nej");
-  $("portraet").replaceChildren(...portraet(k.answer).childNodes);
+  fb.className = "feedback vis " + (rigtigt ? "ok" : "nej") + (k.type === "tip" ? " tip" : "");
+  if (k.type === "kollega") {
+    $("portraet").style.display = "";
+    $("portraet").replaceChildren(...portraet(k.answer).childNodes);
+  } else {
+    $("portraet").style.display = "none";
+    $("portraet").replaceChildren();
+  }
+  const rigtigTekst = k.type === "tip" ? `${k.answer}: ${k.svar[k.answer]}` : k.answer;
   $("dom").innerHTML = rigtigt
     ? "Rigtigt!"
-    : `Forkert!<small>Det rigtige svar var: ${k.answer}</small>`;
+    : `Forkert!<small>Det rigtige svar var: ${rigtigTekst}</small>`;
   $("naeste").textContent = nr + 1 < QUESTIONS.length ? "Næste spørgsmål" : "Se din score";
   if (rigtigt) konfetti();
   setTimeout(() => fb.scrollIntoView({ behavior: "smooth", block: "end" }), 60);
 }
 
 $("naeste").onclick = () => {
-  nr++;
-  if (nr < QUESTIONS.length) { visSpoergsmaal(); window.scrollTo(0, 0); }
-  else visResultat();
+  const k = QUESTIONS[nr];
+  if (nr + 1 >= QUESTIONS.length) visResultat();
+  else if (k.slut) visMellem(k.katIndex);
+  else { gaaTil(nr + 1); window.scrollTo(0, 0); }
 };
 
-let sidste = null, tid = null;
-
-function lavKode(tekst) {
-  let h = 2166136261;
-  for (const c of tekst) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
-  return (h >>> 0).toString(36).toUpperCase().padStart(6, "0").slice(0, 5);
+/* ---------- Mellemscore efter hver kategori ---------- */
+function katScore(ki) {
+  let rigtige = 0, total = 0;
+  QUESTIONS.forEach((q, i) => {
+    if (q.katIndex !== ki) return;
+    total++;
+    if (resultater[i]) rigtige++;
+  });
+  return { rigtige, total };
 }
+
+function visMellem(ki) {
+  const kat = KATEGORIER[ki], ks = katScore(ki);
+  $("melEmoji").textContent = kat.emoji;
+  $("melNavn").textContent = kat.navn;
+  $("melScore").textContent = ks.rigtige;
+  $("melAf").textContent = ` / ${ks.total}`;
+  $("melListe").innerHTML = KATEGORIER.slice(0, ki + 1).map((k, i) => {
+    const x = katScore(i);
+    return `<div class="mel-raekke${i === ki ? " nu" : ""}"><span>${k.emoji} ${k.navn}</span><b>${x.rigtige} / ${x.total}</b></div>`;
+  }).join("");
+  $("melTotal").textContent = `Samlet: ${score} / ${resultater.length} rigtige efter ${ki + 1} af ${KATEGORIER.length} kategorier`;
+  $("melNaeste").textContent = `Næste kategori: ${KATEGORIER[ki + 1].navn}`;
+  vis("mellemSkaerm");
+  if (ks.total && ks.rigtige === ks.total) konfetti();
+}
+$("melNaeste").onclick = () => gaaTil(nr + 1);
+
+let sidste = null, tid = null;
 
 function dageTekst(n) {
   return n === 0 ? "præcis rigtigt!" : `${n} ${n === 1 ? "dag" : "dage"} fra det rigtige svar`;
@@ -444,37 +636,35 @@ function dageTekst(n) {
 
 function tegnKort() {
   const s = sidste;
-  s.kode = "ISAA-" + lavKode([s.navn, s.score, s.total, s.stempel, s.sd ? s.sd.dage : ""].join("|"));
   $("resNavn").textContent = s.navn;
   $("resScore").textContent = s.score;
   $("resAf").textContent = ` / ${s.total}`;
   $("resBesked").textContent = s.besked;
   $("prikker").innerHTML = s.resultater.map(r => `<i class="${r ? "" : "x"}"></i>`).join("");
   $("resSd").textContent = s.sd ? `Sudden death: ${dageTekst(s.sd.dage)}` : "";
-  $("resTid").textContent = s.stempel;
-  $("resKode").textContent = s.kode;
+  $("resKat").innerHTML = KATEGORIER.map((k, i) => {
+    const x = katScore(i);
+    return `<div class="mel-raekke"><span>${k.emoji} ${k.navn}</span><b>${x.rigtige} / ${x.total}</b></div>`;
+  }).join("");
 }
 
 function visResultat() {
   const total = QUESTIONS.length;
   const pct = score / total;
   const besked =
-    pct === 1 ? "Perfekt! Du kender os alle." :
+    pct === 1 ? "Perfekt! Fuld plade." :
     pct >= .7 ? "Flot klaret!" :
-    pct >= .4 ? "Ikke dårligt – men du skal nok lære os bedre at kende." :
-                "Tid til flere kaffepauser sammen.";
-  const nu = new Date();
-  const stempel = nu.toLocaleDateString("da-DK", { day: "numeric", month: "long", year: "numeric" })
-    + " kl. " + nu.toLocaleTimeString("da-DK", { hour: "2-digit", minute: "2-digit" });
+    pct >= .4 ? "Ikke dårligt – der er stadig point at hente." :
+                "Det kan kun gå fremad – god julefrokost!";
   const navn = brugerNavn || "Din score";
-  sidste = { navn, score, total, besked, stempel, resultater: resultater.slice(), sd: null };
+  sidste = { navn, score, total, besked, resultater: resultater.slice(), sd: null };
   tegnKort();
   $("sudden").disabled = false;
   $("sudden").textContent = "Sudden death";
   vis("resultat");
   if (pct >= .7) setTimeout(konfetti, 250);
 
-  // "Prøv igen" åbner først efter få sekunder, så der er tid til screenshot
+  // "Prøv igen" åbner først efter få sekunder, så der er tid til at tage et screenshot
   const igen = $("igen");
   let n = 5;
   clearInterval(tid);
@@ -488,83 +678,6 @@ function visResultat() {
 }
 
 $("igen").onclick = () => { vis("start"); };
-
-/* ---------- Gem som billede ---------- */
-function rundtRect(c, x, y, w, h, r) {
-  c.beginPath();
-  c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
-  c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
-}
-function ombryd(c, tekst, x, y, maxB, linjeH) {
-  const ord = tekst.split(" "); let linje = "";
-  ord.forEach(o => {
-    const test = linje ? linje + " " + o : o;
-    if (c.measureText(test).width > maxB && linje) { c.fillText(linje, x, y); y += linjeH; linje = o; }
-    else linje = test;
-  });
-  c.fillText(linje, x, y);
-  return y;
-}
-
-async function gemBillede() {
-  if (!sidste) return;
-  const W = 1080, H = 1350, f = '"Avenir Next","Segoe UI",system-ui,sans-serif';
-  const cv2 = document.createElement("canvas"); cv2.width = W; cv2.height = H;
-  const c = cv2.getContext("2d");
-  c.fillStyle = "#f5f3e6"; c.fillRect(0, 0, W, H);
-
-  // logo (hvis det kan indlæses)
-  try {
-    const logo = await new Promise((ok, fejl) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fejl; i.src = "images/logo.svg"; });
-    c.drawImage(logo, 60, 50, 480, 480 * 239.032 / 841.89);
-  } catch (e) {}
-
-  // kort med ramme
-  rundtRect(c, 66, 290, 948, 800, 44); c.fillStyle = "#7e1624"; c.fill();
-  rundtRect(c, 54, 278, 972, 824, 52); c.lineWidth = 10; c.strokeStyle = "#cf1321"; c.stroke();
-
-  c.textAlign = "center"; c.fillStyle = "#ffffff";
-  c.font = `700 48px ${f}`; c.fillText(sidste.navn, W / 2, 400);
-  c.font = `900 230px ${f}`; c.fillText(`${sidste.score} / ${sidste.total}`, W / 2, 650);
-  c.font = `700 46px ${f}`;
-  const slut = ombryd(c, sidste.besked, W / 2, 760, 820, 60);
-
-  // prikker
-  const pr = 16, mellem = 46, perRk = 15;
-  const rk = Math.ceil(sidste.resultater.length / perRk);
-  let y0 = Math.max(slut + 80, 900);
-  for (let r = 0; r < rk; r++) {
-    const del = sidste.resultater.slice(r * perRk, (r + 1) * perRk);
-    const startX = W / 2 - ((del.length - 1) * mellem) / 2;
-    del.forEach((ok, i) => {
-      c.beginPath(); c.arc(startX + i * mellem, y0 + r * 44, pr, 0, 6.2832);
-      c.fillStyle = ok ? "#2d8c72" : "#cf1321"; c.fill();
-      c.lineWidth = 3; c.strokeStyle = "#ffffff"; c.stroke();
-    });
-  }
-
-  if (sidste.sd) {
-    c.fillStyle = "#ffffff"; c.font = `800 38px ${f}`;
-    c.fillText("Sudden death: " + dageTekst(sidste.sd.dage), W / 2, 1050);
-  }
-
-  // dokumentation
-  c.fillStyle = "#4e6070"; c.font = `600 38px ${f}`; c.fillText(sidste.stempel, W / 2, 1190);
-  c.fillStyle = "#7e1624"; c.font = `800 44px ${f}`; c.fillText(sidste.kode, W / 2, 1255);
-
-  cv2.toBlob(async blob => {
-    if (!blob) return;
-    const fil = new File([blob], "julequiz-score.png", { type: "image/png" });
-    if (navigator.canShare && navigator.canShare({ files: [fil] })) {
-      try { await navigator.share({ files: [fil], title: "Julefrokost-quiz" }); } catch (e) {}
-    } else {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob); a.download = "julequiz-score.png";
-      document.body.appendChild(a); a.click(); a.remove();
-    }
-  }, "image/png");
-}
-$("gem").onclick = gemBillede;
 
 /* ---------- Sudden death ---------- */
 const RIGTIG_DATO = Date.UTC(2000, 4, 30);   // 30. maj (året bruges ikke; 2000 er skudår, så 29. feb kan vælges)
