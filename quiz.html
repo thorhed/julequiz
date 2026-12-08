@@ -104,6 +104,8 @@
   .feedback.tip .rad { justify-content: center; text-align: center; margin-top: 4px; }
   .kategori, .kat-nr { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gron); }
   .kategori { margin: -6px 0 8px; }
+  h2.mellem { font-size: 22px; }
+  h2.lang { font-size: 17px; font-weight: 700; line-height: 1.35; letter-spacing: 0; }
   .kat-nr { margin-top: 30px; }
   #kategoriSkaerm { text-align: center; }
   .emoji-stor { font-size: 120px; line-height: 1.1; margin-top: 24px; }
@@ -348,6 +350,7 @@ const KATEGORIER = [
     type: "tip",
     beskrivelse: "Tip en 13'er: tryk på 1, X eller 2.",
     spoergsmaal: [
+      { q: "Test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test test", svar: { "1": "Ja", "X": "Måske", "2": "Nej" }, answer: "X" },
       { q: "Hvem lavede det flotteste julehjerte?", svar: { "1": "Trump", "X": "Lyseng", "2": "Skovbakken" }, answer: "1" },
     ],
   },
@@ -523,6 +526,7 @@ function visSpoergsmaal() {
   $("bar").style.width = `${(nr / QUESTIONS.length) * 100}%`;
   $("kategori").textContent = k.kat;
   $("spoergsmaal").textContent = k.q;
+  $("spoergsmaal").className = k.q.length > 160 ? "lang" : k.q.length > 90 ? "mellem" : "";
   $("feedback").className = "feedback";
   const liste = $("svar");
   liste.innerHTML = "";
