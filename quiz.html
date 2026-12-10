@@ -90,6 +90,8 @@
   .svar-rund.forkert .foto { box-shadow: 0 0 0 5px var(--rod); }
   .svar-rund.forkert .svar-navn { color: var(--rod); }
   .svar-rund.dim { opacity: .4; }
+  .svar-rund.valgt .foto { box-shadow: 0 0 0 5px var(--bla); }
+  .svar-rund.valgt .svar-navn { color: var(--bla); }
   .svar-rund.rigtig::after, .svar-rund.forkert::after {
     position: absolute; top: -6px; right: 0; width: 26px; height: 26px; border-radius: 50%;
     display: flex; align-items: center; justify-content: center;
@@ -121,6 +123,7 @@
   #katNavn { margin-top: 8px; }
   .kat-antal { font-weight: 800; color: var(--brand); }
   .svar-liste.tip { flex-direction: column; flex-wrap: nowrap; gap: 12px; margin-top: 26px; }
+  .svar-liste.lange .svar { font-size: 17px; }
   .svar-liste.tip .svar { display: flex; align-items: center; gap: 14px; width: 100%; }
   .svar .bogstav {
     flex: none; width: 40px; height: 40px; border-radius: 50%;
@@ -276,6 +279,19 @@
     <div class="skub"><button class="knap" id="melNaeste">Næste kategori</button></div>
   </section>
 
+  <!-- UNDERKATEGORI-RESULTAT -->
+  <section class="screen" id="subSkaerm">
+    <div class="kat-nr" style="text-align:center" id="subLabel"></div>
+    <div class="mel-kort">
+      <div class="mel-emoji" id="subEmoji" aria-hidden="true"></div>
+      <div class="mel-navn" id="subNavn"></div>
+      <div class="mel-stor"><b id="subScore"></b><span id="subAf"></span></div>
+      <div class="mel-navn">rigtige</div>
+      <div class="mel-liste" id="subListe"></div>
+    </div>
+    <div class="skub"><button class="knap" id="subNaeste"></button></div>
+  </section>
+
   <!-- SPØRGSMÅL -->
   <section class="screen" id="quiz">
     <div class="top">
@@ -342,6 +358,7 @@
    SPØRGSMÅL – ret her. Kategorierne vises i den rækkefølge, de står.
    type "tip":     tip en 13'er. "svar" har 1, X og 2; "answer" er "1", "X" eller "2".
    type "kollega": alle 7 personer er svarmuligheder; "answer" er et navn fra NAVNE.
+                   Har underkategorier; svarene vises først efter hver underkategori.
    ============================================================ */
 const KATEGORIER = [
   {
@@ -350,7 +367,16 @@ const KATEGORIER = [
     type: "tip",
     beskrivelse: "Tip en 13'er: tryk på 1, X eller 2.",
     spoergsmaal: [
-      { q: "Hvem lavede det flotteste julehjerte?", svar: { "1": "Trump", "X": "Lyseng", "2": "Skovbakken" }, answer: "1" },
+      { q: "Året 2026 blev desværre sidste leveår for legenden Dolly Parton. Hvilken kendt Disney skuespiller var hun gudmor til?", svar: { "1": "Selena Gomez", "X": "Miley Cyrus", "2": "Demi Lovato" }, answer: "X" },
+      { q: "I forbindelse med Ed Sheerans tour, hvilken sanger blev fyret som opvarmningssanger pga. hans støtte på scenen til Palæstina?", svar: { "1": "Mac Miller", "X": "Post Malone", "2": "Macklemore" }, answer: "2" },
+      { q: "”Alle elsker Rasmus”-programmet har været debatteret flittigt i medierne for tiden med både fyringer og tilbagetrækning af programmet som konsekvens. Hvilken film har folk sidenhen sammenlignet programmet med?", svar: { "1": "The Truman Show", "X": "The Matrix", "2": "Freaky Friday" }, answer: "1" },
+      { q: "Efter folketingsvalget i marts blev den efterfølgende periode den længste forhandling om regeringsmagten i danmarkshistorien. Hvor mange dage var det?", svar: { "1": "31 dage", "X": "69 dage", "2": "110 dage" }, answer: "X" },
+      { q: "Hackere fra Rusland har udnyttet en sårbarhed i ældre internetkoblede styresystemer til køleenheder over en stor del af Europa, hvor de har skruet markant op for varmet og dermed ødelagt en masse fødevarer. Hvilket dansk firmas produkter var involveret?", svar: { "1": "Danfoss", "X": "Grundfos", "2": "Linak" }, answer: "1" },
+      { q: "Miljøet havde stort fokus i valgkampen tidligt på året, da sprøjteforbud, pesticider og drikkevandet blev diskuteret livligt. Nu er lovforslaget om sprøjteforbud blevet forsinket, og hvorfor er det det?", svar: { "1": "Mette Frederiksen har droppet sit ultimatum om sprøjteforbud", "X": "Der er sket en regnefejl i kvælstofs beregningerne", "2": "EU-lovgivning forhindrer implementering" }, answer: "X" },
+      { q: "Aarhus har fået et nyt julemarked i år på et af byens store torve, hvilket torv?", svar: { "1": "Store torv", "X": "Vesterbrotorv", "2": "Klostertorv" }, answer: "2" },
+      { q: "En stor del af verdens befolkning havde d. 19. november enten brugt en fridag eller fået ondt i pjækketarmen, fordi GTA – Grand Theft Auto lancerede deres nye spil efter mere end 10 års ventetid. Hvilket nummer i rækken er det nye spil?", svar: { "1": "5", "X": "6", "2": "7" }, answer: "X" },
+      { q: "Grønlandsaftalen blev underskrevet d. 22. september 2026 efter et år med stor usikkerhed for især den grønlandske befolkning. Hvilken dansk politiker kom løbende ud af det første møde med USA i januar, hvorefter han gav fist-pumps og tændte en cigaret?", svar: { "1": "Magnus Heunicke", "X": "Nicolai Wammen", "2": "Lars Løkke" }, answer: "2" },
+      { q: "USA og Israels angreb af Iran har varet næsten hele året 2026, hvilket især har påvirket Danmark og resten af verden ved forøgede brændstofpriser efter lukningen af Hormuz-strædet. Sidst vi havde så høje priser, var lige efter Ruslands invasion af Ukraine, hvornår var det?", svar: { "1": "2022", "X": "2023", "2": "2024" }, answer: "1" },
     ],
   },
   {
@@ -359,7 +385,11 @@ const KATEGORIER = [
     type: "tip",
     beskrivelse: "Tip en 13'er: tryk på 1, X eller 2.",
     spoergsmaal: [
-      { q: "Hvilket land vandt VM i fodbold i 2022?", svar: { "1": "Frankrig", "X": "Argentina", "2": "Brasilien" }, answer: "X" },
+      { q: "Mads Pedersen opnåede en hel speciel pointtrøje trifecta ved at finde pointkonkurrencen ved Tour de France i sommer og han har dermed vundet pointkonkurrencen i alle de tre Store Grand Tours i cykling som kun den 6. person i historien. Hvilken farve har pointtrøjen til Tour de France?", svar: { "1": "Lilla", "X": "Grøn", "2": "Rød" }, answer: "X" },
+      { q: "VM i år var spansk og danskerne var desværre ikke med. Men det er de næste år, for Danmarks fodboldkvinder kvalificerede sig som 1’er i gruppen til VM i Brasilien. Hvem scorede flest mål for danskerne med 4 mål i alt?", svar: { "1": "Amalie Vangsgaard", "X": "Pernille Harder", "2": "Cecilie Fløe" }, answer: "X" },
+      { q: "Det er nok ikke gået nogens næse forbi her på kontoret at AGF blev mestre i sidste sæson. Men hvilket årstal blev de sidst mestre?", svar: { "1": "1976", "X": "1986", "2": "1996" }, answer: "X" },
+      { q: "I 2026 har der også været vinter OL i Italien. Danmark fik én medalje i en lidt overraskende kategori. Hvilken sportsgren vandt Viktor Hald Thorup sin sølvmedalje i?", svar: { "1": "Kunstskøjteløb", "X": "Speedskating", "2": "Bobslæde" }, answer: "X" },
+      { q: "Hvilken dansk bokser vandt i år hele 4 VM bælter og er dermed firedobbelt verdensmester?", svar: { "1": "Sarah Mahfoud", "X": "Melissa Mortensen", "2": "Dina Thorslund" }, answer: "2" },
     ],
   },
   {
@@ -368,7 +398,10 @@ const KATEGORIER = [
     type: "tip",
     beskrivelse: "Tip en 13'er: tryk på 1, X eller 2.",
     spoergsmaal: [
-      { q: "Hvilken amerikansk by kaldes \"Sin City\"?", svar: { "1": "Miami", "X": "Chicago", "2": "Las Vegas" }, answer: "2" },
+      { q: "Hvor mange dage nåede den amerikanske pressesekretær Katie Zacharia at være ansat inden hun blev fyret igen, efter at hun blandt andet forvekslede ordene ”president” og ”husband” i hendes først og eneste pressebriefing?", svar: { "1": "5 dage", "X": "6 dage", "2": "7 dage" }, answer: "1" },
+      { q: "Den blå bølge skyllede ind over USA ved midtvejsvalget. En af de demokratiske politikere der fik en sejr, var James Talarico, som vandt et senatssæde i den ellers røde delstat Texas. Hvilket øgenavn fik han af blandt andre Donald Trump og hans modkandidat for republikanerne?", svar: { "1": "Talafreako", "X": "Talasicko", "2": "Talafiasco" }, answer: "1" },
+      { q: "Trump ville opgradere spejlbassinet ved Lincoln Memorial ved at male det i den patriotiske farve ”American Flag Blue” og fjerne alle algerne. Men da malingen begyndte at krakelere og algerne blev værre end nogensinde, blev der råbt hærværk, og en tidligere olympisk roer blev anholdt og tiltalt for sabotage. Hvad var problemet?", svar: { "1": "Nogen havde skåret en 350 fod lang flænge i bassinet med en kniv", "X": "Demonstranter havde hældt kemikalier i bassinet", "2": "Entreprenørens egne materialer og renoveringsarbejde havde ødelagt belægningen" }, answer: "2" },
+      { q: "Hvilket usædvanligt køretøj blev Trump gemt og fragtet i, da han blev smuglet væk fra Air Force One over i et andet fly, mens journalister og resten af hans stab forblev lokkeduer i Air Force One, som angiveligt havde modtaget en attentattrussel?", svar: { "1": "En cateringbil", "X": "En isbil", "2": "En blomstertransport" }, answer: "1" },  // ⚠️ MANGLER RIGTIGT SVAR – midlertidigt sat til 1. Ret answer, når svaret er fundet.
     ],
   },
   {
@@ -377,26 +410,72 @@ const KATEGORIER = [
     type: "tip",
     beskrivelse: "Tip en 13'er: tryk på 1, X eller 2.",
     spoergsmaal: [
-      { q: "Hvilken forening spiller fodbold på hjemmebane i Ceres Park?", svar: { "1": "AGF", "X": "Viby IF", "2": "Brabrand IF" }, answer: "1" },
+      { q: "Hvad laver de i foreningen Dellens Flugt?", svar: { "1": "Dans", "X": "Fodbold", "2": "Gymnastik" }, answer: "2" },
+      { q: "Hvilken sport dyrker de i Torpedo AT?", svar: { "1": "Tennis", "X": "Fodbold", "2": "Svømning" }, answer: "X" },
+      { q: "Hvad mangler i navnet her, efter Ukompliceret xxx?", svar: { "1": "Løb", "X": "Fodbold", "2": "Cykling" }, answer: "2" },
+      { q: "Hvad laver de i foreningen Prügelknabe IK?", svar: { "1": "Fodbold", "X": "Kampsport", "2": "Badminton" }, answer: "1" },
+      { q: "Hvad laver de i foreningen Flamengo Garrinchas?", svar: { "1": "Basketball", "X": "Dans", "2": "Fodbold" }, answer: "2" },
     ],
   },
   {
     navn: "Kend din kollega",
     emoji: "👥",
     type: "kollega",
-    beskrivelse: "Hvem er det? Tryk på det rigtige portræt.",
-    spoergsmaal: [
-      { q: "Hvem har været medlem af Ry Klatreklub?", answer: "Mie" },
-      { q: "Hvem tager altid det sidste stykke kage uden at spørge?", answer: "Martin" },
-      { q: "Hvem har det mest rodede skrivebord?", answer: "Thor" },
-      { q: "Hvem er som regel først på kontoret om morgenen?", answer: "Christian" },
-      // { q: "Næste spørgsmål her?", answer: "Nina" },
+    beskrivelse: "Hvem er det? Tryk på det rigtige portræt. Du får først svarene efter hver underkategori.",
+    // "kort" vises med ✅, hvis man gætter rigtigt. "hvem" bruges i "Du gættede ikke hvem der …", hvis man gætter forkert.
+    underkategorier: [
+      {
+        navn: "Oplevelser",
+        spoergsmaal: [
+          { q: "Hvem af dine kollegaer har slået en prut så fælt lugtende at vedkommende blev smidt ud af en taxa?", answer: "Christian", kort: "Smidt ud af en taxa", hvem: "har slået en prut så fælt lugtende at vedkommende blev smidt ud af en taxa" },
+          { q: "Hvem af dine kollegaer har mødt sit idol og blev overrasket over at vedkommende egentlig bare var et almindeligt menneske?", answer: "Mie", kort: "Mødte sit idol", hvem: "har mødt sit idol og blev overrasket over at vedkommende egentlig bare var et almindeligt menneske" },
+          { q: "Hvem af dine kollegaer har været på UFO festival?", answer: "Jonas", kort: "UFO festival", hvem: "har været på UFO festival" },
+          { q: "Hvem af dine kollegaer har vundet en beerpong konkurrence i Manila?", answer: "Christian", kort: "Beerpong i Manila", hvem: "har vundet en beerpong konkurrence i Manila" },
+          { q: "Hvem af dine kollegaer har gået med en bøjle med falske fortænder som barn?", answer: "Nina", kort: "Bøjle med falske fortænder", hvem: "har gået med en bøjle med falske fortænder som barn" },
+          { q: "Hvem af dine kollegaer er kørt i en grøft i en lejet bil i en snestorm i USA og skulle ringe 911?", answer: "Jonas", kort: "Grøften i USA", hvem: "er kørt i en grøft i en lejet bil i en snestorm i USA og skulle ringe 911" },
+          { q: "Hvem af dine kollegaer har besteget Kilimanjaro?", answer: "Martin", kort: "Kilimanjaro", hvem: "har besteget Kilimanjaro" },
+          { q: "Hvem af dine kollegaer har løbet efter en flygtende indbrudstyv som blev opdaget, da tyven var ved at bryde ind i vedkommendes hjem?", answer: "Maria", kort: "Jagtede indbrudstyv", hvem: "har løbet efter en flygtende indbrudstyv som blev opdaget, da tyven var ved at bryde ind i vedkommendes hjem" },
+          { q: "Hvem af dine kollegaer har så skæve lillefingre at det yderste led ikke rører ved hinanden hvis de holdes op mod hinanden?", answer: "Thor", kort: "Skæve lillefingre", hvem: "har så skæve lillefingre at det yderste led ikke rører ved hinanden hvis de holdes op mod hinanden" },
+          { q: "Hvem af dine kollegaer har skrevet en ret negativ besked om sin chef og ved en fejl sendt den til chefen i stedet for til rette vedkommende?", answer: "Mie", kort: "Besked sendt til chefen", hvem: "har skrevet en ret negativ besked om sin chef og ved en fejl sendt den til chefen i stedet for til rette vedkommende" },
+          { q: "Hvem af dine kollegaer er blevet kontaktet af DR pga. nogle sange vedkommende havde skrevet?", answer: "Maria", kort: "Kontaktet af DR", hvem: "er blevet kontaktet af DR pga. nogle sange vedkommende havde skrevet" },
+          { q: "Hvem af dine kollegaer går helt puslespils amok hvis vedkommende først starter på et puslespil?", answer: "Nina", kort: "Puslespils-amok", hvem: "går helt puslespils amok hvis vedkommende først starter på et puslespil" },
+          { q: "Hvem af dine kollegaer har en trompet på sit kontor uden at kunne spille på den?", answer: "Thor", kort: "Trompet på kontoret", hvem: "har en trompet på sit kontor uden at kunne spille på den" },
+        ],
+      },
+      {
+        navn: "Foreninger",
+        spoergsmaal: [
+          { q: "Hvem har været medlem af denne forening: PANIK?", answer: "Nina", kort: "PANIK", hvem: "har været medlem af PANIK" },
+          { q: "Hvem har været medlem af denne forening: Åstrup/Hammelev IF?", answer: "Maria", kort: "Åstrup/Hammelev IF", hvem: "har været medlem af Åstrup/Hammelev IF" },
+          { q: "Hvem har været medlem af denne forening: Skårup Gymnastikforening?", answer: "Thor", kort: "Skårup Gymnastikforening", hvem: "har været medlem af Skårup Gymnastikforening" },
+          { q: "Hvem har været medlem af denne forening: En bordtennisklub?", answer: "Martin", kort: "Bordtennisklub", hvem: "har været medlem af en bordtennisklub" },
+          { q: "Hvem har været medlem af denne forening: Den Kreative Skole?", answer: "Mie", kort: "Den Kreative Skole", hvem: "har været medlem af Den Kreative Skole" },
+          { q: "Hvem har været medlem af denne forening: Løgstør Håndbold Klub?", answer: "Christian", kort: "Løgstør Håndbold Klub", hvem: "har været medlem af Løgstør Håndbold Klub" },
+          { q: "Hvem har været medlem af denne forening: En badminton forening?", answer: "Jonas", kort: "Badmintonforening", hvem: "har været medlem af en badminton forening" },
+        ],
+      },
+      {
+        navn: "Random skills",
+        spoergsmaal: [
+          { q: "Hvem har denne random skill: er god til latteart?", answer: "Thor", kort: "Latteart", hvem: "er god til latteart" },
+          { q: "Hvem har denne random skill: kan genkende ”fuglestemmer”?", answer: "Mie", kort: "Genkender fuglestemmer", hvem: "kan genkende ”fuglestemmer”" },
+          { q: "Hvem har denne random skill: kan pakke et bagagerum til perfektion?", answer: "Nina", kort: "Pakker bagagerum", hvem: "kan pakke et bagagerum til perfektion" },
+          { q: "Hvem har denne random skill: habil lufttrommespiller?", answer: "Martin", kort: "Lufttrommer", hvem: "er habil lufttrommespiller" },
+          { q: "Hvem har denne random skill: er god til at sy – især sy knapper i?", answer: "Christian", kort: "Syr knapper", hvem: "er god til at sy – især sy knapper i" },
+          { q: "Hvem har denne random skill: er god til at krokere (spille havekroket) med sin tå?", answer: "Jonas", kort: "Kroket med tåen", hvem: "er god til at krokere (spille havekroket) med sin tå" },
+          { q: "Hvem har denne random skill: er habil til at male med vandfarver?", answer: "Maria", kort: "Vandfarver", hvem: "er habil til at male med vandfarver" },
+        ],
+      },
     ],
   },
 ];
 // Flad liste i den rækkefølge, kategorierne står
-const QUESTIONS = KATEGORIER.flatMap((k, ki) =>
-  k.spoergsmaal.map((q, i) => ({ ...q, kat: k.navn, type: k.type, katIndex: ki, forste: i === 0, slut: i === k.spoergsmaal.length - 1 })));
+const QUESTIONS = KATEGORIER.flatMap((k, ki) => {
+  const grupper = k.underkategorier || [{ navn: null, spoergsmaal: k.spoergsmaal }];
+  const alle = grupper.flatMap((g, gi) =>
+    g.spoergsmaal.map((q, i) => ({ ...q, sub: g.navn, subIndex: gi, subSlut: i === g.spoergsmaal.length - 1 })));
+  return alle.map((q, i) => ({ ...q, kat: k.navn, type: k.type, katIndex: ki, forste: i === 0, slut: i === alle.length - 1 }));
+});
 
 /* ============================================================
    FOTOS – læg billederne i mappen images/ med disse filnavne
@@ -416,10 +495,32 @@ QUESTIONS.forEach((k, i) => {
 
 /* ---------- Hjælpere ---------- */
 const $ = id => document.getElementById(id);
+/* ---------- Gem/gendan i browseren (localStorage) ---------- */
+const NOEGLE = "julequiz-2026";
+// Ændres spørgsmålene, ændres versionen, og gammel fremgang kasseres automatisk
+const SPIL_VERSION = (() => {
+  let h = 0;
+  for (const c of JSON.stringify(KATEGORIER)) h = (Math.imul(31, h) + c.charCodeAt(0)) | 0;
+  return String(h);
+})();
+let gendanner = false;
+
+function gem(skaerm) {
+  try {
+    if (skaerm === "start") { localStorage.removeItem(NOEGLE); return; }   // nyt spil: ryd gammel fremgang
+    const aktiv = skaerm || (document.querySelector(".screen.aktiv") || {}).id;
+    localStorage.setItem(NOEGLE, JSON.stringify({
+      v: SPIL_VERSION, skaerm: aktiv, nr, score, resultater, besvaret,
+      sd: (typeof sidste !== "undefined" && sidste && sidste.sd) ? sidste.sd : null
+    }));
+  } catch (e) { /* privat tilstand eller fuld lagring – quizzen virker stadig */ }
+}
+
 const vis = id => {
   document.querySelectorAll(".screen").forEach(s => s.classList.remove("aktiv"));
   $(id).classList.add("aktiv");
   document.body.classList.toggle("res", id === "resultat");
+  gem(id);
   window.scrollTo(0, 0);
 };
 
@@ -458,6 +559,7 @@ function størrelse() { cv.width = innerWidth * devicePixelRatio; cv.height = in
 addEventListener("resize", størrelse); størrelse();
 
 function konfetti() {
+  if (gendanner) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const farver = ["#cf1321", "#7e1624", "#2d8c72", "#527dba", "#f5f3e6", "#ffffff"];
   const d = devicePixelRatio;
@@ -495,6 +597,7 @@ let nr = 0, score = 0, resultater = [], besvaret = false, brugerNavn = "";
 
 $("startKnap").onclick = () => {
   brugerNavn = $("navn").value.trim();
+  try { localStorage.setItem(NOEGLE + "-navn", brugerNavn); } catch (e) {}
   nr = 0; score = 0; resultater = [];
   gaaTil(0);
 };
@@ -508,7 +611,8 @@ function gaaTil(i) {
     $("katNr").textContent = `Kategori ${k.katIndex + 1} af ${KATEGORIER.length}`;
     $("katNavn").textContent = kat.navn;
     $("katTekst").textContent = kat.beskrivelse;
-    $("katAntal").textContent = `${kat.spoergsmaal.length} ${kat.spoergsmaal.length === 1 ? "spørgsmål" : "spørgsmål"}`;
+    const antal = QUESTIONS.filter(q => q.katIndex === k.katIndex).length;
+    $("katAntal").textContent = `${antal} spørgsmål`;
     vis("kategoriSkaerm");
   } else {
     vis("quiz");
@@ -520,16 +624,18 @@ $("katStart").onclick = () => { vis("quiz"); visSpoergsmaal(); };
 function visSpoergsmaal() {
   const k = QUESTIONS[nr];
   besvaret = false;
+  gem();
   $("tael").textContent = `${nr + 1} / ${QUESTIONS.length}`;
-  $("point").textContent = `${score} point`;
+  $("point").textContent = k.type === "kollega" ? "" : `${score} point`;
   $("bar").style.width = `${(nr / QUESTIONS.length) * 100}%`;
-  $("kategori").textContent = k.kat;
+  $("kategori").textContent = k.sub ? `${k.kat} · ${k.sub}` : k.kat;
   $("spoergsmaal").textContent = k.q;
   $("spoergsmaal").className = k.q.length > 160 ? "lang" : k.q.length > 90 ? "mellem" : "";
   $("feedback").className = "feedback";
   const liste = $("svar");
   liste.innerHTML = "";
-  liste.className = "svar-liste" + (k.type === "tip" ? " tip" : "");
+  liste.className = "svar-liste" + (k.type === "tip" ? " tip" : "") +
+    (k.type === "tip" && Object.values(k.svar).some(t => t.length > 45) ? " lange" : "");
 
   if (k.type === "tip") {
     ["1", "X", "2"].forEach(v => {
@@ -567,6 +673,18 @@ function svar(knap, valgt) {
   const rigtigt = valgt === k.answer;
   if (rigtigt) score++;
   resultater.push(rigtigt);
+  gem();
+
+  if (k.type === "kollega") {
+    // Ingen rigtigt/forkert her – videre med det samme. Svarene kommer efter underkategorien.
+    document.querySelectorAll("#svar button").forEach(b => {
+      b.disabled = true;
+      b.classList.add(b === knap ? "valgt" : "dim");
+    });
+    $("bar").style.width = `${((nr + 1) / QUESTIONS.length) * 100}%`;
+    setTimeout(videre, 300);
+    return;
+  }
 
   document.querySelectorAll("#svar button").forEach(b => {
     b.disabled = true;
@@ -596,12 +714,44 @@ function svar(knap, valgt) {
   setTimeout(() => fb.scrollIntoView({ behavior: "smooth", block: "end" }), 60);
 }
 
-$("naeste").onclick = () => {
+function videre() {
   const k = QUESTIONS[nr];
+  if (k.type === "kollega") {
+    if (k.subSlut) visSub(k);
+    else { gaaTil(nr + 1); window.scrollTo(0, 0); }
+    return;
+  }
   if (nr + 1 >= QUESTIONS.length) visResultat();
   else if (k.slut) visMellem(k.katIndex);
   else { gaaTil(nr + 1); window.scrollTo(0, 0); }
-};
+}
+$("naeste").onclick = videre;
+
+/* ---------- Resultat for en underkategori (Kend din kollega) ---------- */
+function visSub(k) {
+  const kat = KATEGORIER[k.katIndex];
+  const idx = [];
+  QUESTIONS.forEach((q, i) => { if (q.katIndex === k.katIndex && q.subIndex === k.subIndex) idx.push(i); });
+  const rigtige = idx.filter(i => resultater[i]).length;
+  $("subLabel").textContent = `${kat.navn} · resultat`;
+  $("subEmoji").textContent = kat.emoji;
+  $("subNavn").textContent = k.sub;
+  $("subScore").textContent = rigtige;
+  $("subAf").textContent = ` / ${idx.length}`;
+  $("subListe").innerHTML = idx.map(i => {
+    const q = QUESTIONS[i];
+    const tekst = resultater[i]
+      ? `${q.kort || q.q} ✅`
+      : (q.hvem ? `Du gættede ikke hvem der ${q.hvem} ❌` : `Du gættede ikke: ${q.q} ❌`);
+    return `<div class="mel-raekke"><span>${tekst}</span></div>`;
+  }).join("");
+  const sidsteSub = QUESTIONS[idx[idx.length - 1] + 1]?.katIndex !== k.katIndex;
+  const naeste = QUESTIONS[idx[idx.length - 1] + 1];
+  $("subNaeste").textContent = sidsteSub ? "Se din score" : `Næste: ${naeste.sub}`;
+  $("subNaeste").onclick = () => { if (sidsteSub) visResultat(); else { gaaTil(idx[idx.length - 1] + 1); window.scrollTo(0, 0); } };
+  vis("subSkaerm");
+  if (rigtige === idx.length) konfetti();
+}
 
 /* ---------- Mellemscore efter hver kategori ---------- */
 function katScore(ki) {
@@ -725,6 +875,7 @@ $("sdBekraeft").onclick = () => {
   const diff = Math.round(Math.abs(valgt - RIGTIG_DATO) / 86400000);
   const dage = Math.min(diff, 366 - diff);      // afstand uanset årstal (året går i ring)
   sidste.sd = { valgt: `${m}-${d}`, dage };
+  gem();
 
   $("sdDag").disabled = true; $("sdMaaned").disabled = true;
   $("sdBekraeft").style.display = "none";
@@ -745,6 +896,38 @@ $("sdTilbage").onclick = () => {
   $("sudden").textContent = "Sudden death besvaret";
   vis("resultat");
 };
+
+/* ---------- Gendan fremgang efter opdatering af siden ---------- */
+(function gendan() {
+  try { const n = localStorage.getItem(NOEGLE + "-navn"); if (n) $("navn").value = n; } catch (e) {}
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem(NOEGLE)); } catch (e) {}
+  if (!st || st.v !== SPIL_VERSION || !Array.isArray(st.resultater)) return;
+  if (!(st.nr >= 0 && st.nr < QUESTIONS.length) || st.resultater.length > QUESTIONS.length) return;
+
+  nr = st.nr; score = st.score; resultater = st.resultater;
+  brugerNavn = $("navn").value.trim();
+  gendanner = true;
+  setTimeout(() => { gendanner = false; }, 800);    // ingen konfetti ved gendannelse
+  const k = QUESTIONS[nr];
+  switch (st.skaerm) {
+    case "kategoriSkaerm": gaaTil(nr); break;
+    case "quiz":
+      if (st.besvaret) { besvaret = true; videre(); }   // svaret er allerede givet – videre
+      else { vis("quiz"); visSpoergsmaal(); }
+      break;
+    case "mellemSkaerm": visMellem(k.katIndex); break;
+    case "subSkaerm": visSub(k); break;
+    case "resultat":
+    case "suddenSkaerm":
+      visResultat();
+      if (st.sd) {
+        sidste.sd = st.sd; tegnKort();
+        $("sudden").disabled = true; $("sudden").textContent = "Sudden death besvaret";
+      }
+      break;
+  }
+})();
 </script>
 </body>
 </html>
